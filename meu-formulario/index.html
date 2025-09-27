@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Diário de Serviços</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f9; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="date"], input[type="time"], input[type="number"] {
+            width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        input[readonly] { background-color: #e9ecef; }
+        button {
+            width: 100%; background-color: #0056b3; color: white; padding: 14px; margin-top: 20px;
+            border: none; border-radius: 4px; font-size: 16px; cursor: pointer;
+        }
+        button:hover { background-color: #004494; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>RELATÓRIO DIÁRIO DE SERVIÇOS</h1>
+
+        <form action="http://escanorsvr.duckdns.org:5678/webhook/584e431a-4f03-45a7-b09e-7dd13fc92cf5" method="post">
+            
+            <label for="data">Data:</label>
+            <input type="date" id="data" name="data" required>
+
+            <label for="obra">Obra:</label>
+            <input type="text" id="obra" name="obra" value="Projeto Jacobina - Pavimentação em TSD" readonly>
+
+            <label for="encarregado">Encarregado:</label>
+            <input type="text" id="encarregado" name="encarregado" value="Jailson Silva Ribeiro" readonly>
+            
+            <label for="atividade_principal">Atividade Principal:</label>
+            <input type="text" id="atividade_principal" name="atividade_principal" value="Pavimentação - TSD" readonly>
+
+            <hr style="margin-top: 25px;">
+
+            <label for="producao">Produção:</label>
+            <input type="text" id="producao" name="producao">
+
+            <label for="hr_chegada_campo">Hr Chegada Campo:</label>
+            <input type="time" id="hr_chegada_campo" name="hr_chegada_campo">
+
+            <label for="estaca">Estaca:</label>
+            <input type="text" id="estaca" name="estaca">
+
+            <label for="atividade_detalhada">Atividade (Detalhada):</label>
+            <input type="text" id="atividade_detalhada" name="atividade_detalhada">
+
+            <label for="percentual_conclusao">% Conclusão:</label>
+            <input type="number" id="percentual_conclusao" name="percentual_conclusao" min="0" max="100">
+
+            <label for="hr_chegada_canteiro">Hr Chegada Canteiro:</label>
+            <input type="time" id="hr_chegada_canteiro" name="hr_chegada_canteiro">
+
+            <button type="submit">Enviar Relatório</button>
+        </form>
+    </div>
+
+<script>
+  // Este script verifica a URL da página assim que ela carrega
+  const urlParams = new URLSearchParams(window.location.search);
+  const status = urlParams.get('status');
+
+  // Se a URL contiver "?status=success"
+  if (status === 'success') {
+    // Encontra o container principal do formulário
+    const container = document.querySelector('.container');
+
+    // Cria um novo elemento de 'div' para a mensagem de sucesso
+    const successMessage = document.createElement('div');
+    successMessage.innerHTML = '<strong>Relatório enviado com sucesso!</strong>';
+    // Estiliza a mensagem para ficar bonita
+    successMessage.style.padding = '15px';
+    successMessage.style.backgroundColor = '#d4edda';
+    successMessage.style.color = '#155724';
+    successMessage.style.border = '1px solid #c3e6cb';
+    successMessage.style.borderRadius = '4px';
+    successMessage.style.textAlign = 'center';
+    successMessage.style.marginBottom = '20px';
+
+    // Adiciona a mensagem de sucesso no topo, dentro do container
+    container.prepend(successMessage);
+  }
+</script>
+
+</body>
+
+</html>
